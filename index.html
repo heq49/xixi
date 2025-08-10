@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互动按钮</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #2c3e50;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        .my-button {
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
+            background-color: #3498db;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <button id="interactiveButton" class="my-button">点击我</button>
+
+    <script>
+        // Get the button element by its ID
+        const button = document.getElementById('interactiveButton');
+
+        // Add a click event listener to the button
+        button.addEventListener('click', function() {
+            // Check the current text of the button
+            if (button.innerText === '点击我') {
+                // If it says "点击我", change it to "已点击" and change the color
+                button.innerText = '已点击';
+                button.style.backgroundColor = '#2ecc71';
+            } else {
+                // Otherwise, change it back to the original state
+                button.innerText = '点击我';
+                button.style.backgroundColor = '#3498db';
+            }
+        });
+    </script>
+</body>
+</html>
